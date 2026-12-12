@@ -7,10 +7,12 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:watch": "vitest",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "test:student-mutations": "node mutations/check-student-challenge.mjs"
   },
   "dependencies": {
     "@noble/ciphers": "^2.4.0",
@@ -21,6 +23,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "crypto-lab-hidden-bit": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "^5.7.3",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"

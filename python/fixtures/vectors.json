@@ -1,0 +1,110 @@
+[
+  {
+    "name": "equalized-candidate-zero",
+    "mode": "equalized",
+    "bit": 0,
+    "candidate_swap": false,
+    "sensitive_size": 311,
+    "routine_size": 311,
+    "base_ms": 5,
+    "view": {
+      "mode": "equalized",
+      "projection": "separate equal-size, equal-schedule logs",
+      "candidates": [
+        { "index": 0, "client_ip": "203.0.113.7" },
+        { "index": 1, "client_ip": "203.0.113.21" }
+      ],
+      "relay_view": [
+        { "client_ip": "203.0.113.21", "size": 311, "at_ms": 5 },
+        { "client_ip": "203.0.113.7", "size": 311, "at_ms": 5 }
+      ],
+      "gateway_view": [
+        { "request": "routine", "size": 311, "at_ms": 7 },
+        { "request": "sensitive", "size": 311, "at_ms": 7 }
+      ],
+      "joined_view": []
+    }
+  },
+  {
+    "name": "joined-candidate-one-with-swapped-roster",
+    "mode": "joined",
+    "bit": 1,
+    "candidate_swap": true,
+    "sensitive_size": 311,
+    "routine_size": 311,
+    "base_ms": 9,
+    "view": {
+      "mode": "joined",
+      "projection": "joined operator records",
+      "candidates": [
+        { "index": 0, "client_ip": "203.0.113.21" },
+        { "index": 1, "client_ip": "203.0.113.7" }
+      ],
+      "relay_view": [
+        { "client_ip": "203.0.113.21", "size": 311, "at_ms": 9 },
+        { "client_ip": "203.0.113.7", "size": 311, "at_ms": 9 }
+      ],
+      "gateway_view": [
+        { "request": "routine", "size": 311, "at_ms": 11 },
+        { "request": "sensitive", "size": 311, "at_ms": 11 }
+      ],
+      "joined_view": [
+        { "client_ip": "203.0.113.21", "request": "routine" },
+        { "client_ip": "203.0.113.7", "request": "sensitive" }
+      ]
+    }
+  },
+  {
+    "name": "unique-size-candidate-zero-with-swapped-roster",
+    "mode": "size",
+    "bit": 0,
+    "candidate_swap": true,
+    "sensitive_size": 112,
+    "routine_size": 96,
+    "base_ms": 2,
+    "view": {
+      "mode": "size",
+      "projection": "separate logs with ciphertext sizes",
+      "candidates": [
+        { "index": 0, "client_ip": "203.0.113.21" },
+        { "index": 1, "client_ip": "203.0.113.7" }
+      ],
+      "relay_view": [
+        { "client_ip": "203.0.113.21", "size": 112, "at_ms": 2 },
+        { "client_ip": "203.0.113.7", "size": 96, "at_ms": 2 }
+      ],
+      "gateway_view": [
+        { "request": "routine", "size": 96, "at_ms": 4 },
+        { "request": "sensitive", "size": 112, "at_ms": 4 }
+      ],
+      "joined_view": []
+    }
+  },
+  {
+    "name": "sparse-timing-candidate-one",
+    "mode": "timing",
+    "bit": 1,
+    "candidate_swap": false,
+    "sensitive_size": 311,
+    "routine_size": 311,
+    "base_ms": 11,
+    "view": {
+      "mode": "timing",
+      "projection": "separate equal-size logs with a sparse simulated clock",
+      "candidates": [
+        { "index": 0, "client_ip": "203.0.113.7" },
+        { "index": 1, "client_ip": "203.0.113.21" }
+      ],
+      "relay_view": [
+        { "client_ip": "203.0.113.21", "size": 311, "at_ms": 11 },
+        { "client_ip": "203.0.113.7", "size": 311, "at_ms": 31 }
+      ],
+      "gateway_view": [
+        { "request": "routine", "size": 311, "at_ms": 33 },
+        { "request": "sensitive", "size": 311, "at_ms": 13 }
+      ],
+      "joined_view": []
+    }
+  }
+]
+

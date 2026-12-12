@@ -34,8 +34,8 @@ export function correlationPanel(): string {
       so the gateway notices nothing while every ciphertext becomes the same length. That kills the size join —
       try both joins with padding on and off. It does <em>not</em> kill the timing join: with sparse traffic,
       "the only request in that instant" is its own identifier, padded or not. Defeating timing needs batching
-      or mixing, which OHTTP deliberately does not provide; that trade is what separates it from Tor and
-      mixnets in the comparison below.</p>
+      or mixing, which this OHTTP flow does not provide. Tor and PIR make different privacy claims; neither
+      comparison column should be read as a universal promise to erase timing correlation.</p>
     </details>
   </section>`;
 }
@@ -153,7 +153,8 @@ export function renderTimingJoin(out: HTMLElement, run: CrowdRun): void {
        </div>
      </div>
      <p class="note">Sparse traffic makes each message "the only request in that instant." The countermeasure is
-     batching or mixing — a cost OHTTP explicitly declines to pay (see the Tor and IT-PIR columns below).</p>`;
+     batching or mixing, which this OHTTP construction does not add. The comparison below names different
+     protected information and adversaries rather than treating those systems as interchangeable timing fixes.</p>`;
 }
 
 /** Wire the exhibit; crypto runs through the same session gateway keys. */
@@ -164,16 +165,21 @@ export function wireCorrelation(gatewayKeys: KeyPair): void {
   const pad = document.getElementById('crowd-pad') as HTMLInputElement;
   const out = document.getElementById('crowd-out') as HTMLElement;
   let run: CrowdRun | null = null;
+  let requestVersion = 0;
   btn.addEventListener('click', () => {
     void (async () => {
+      const version = ++requestVersion;
+      const requestedPad = pad.checked ? PAD_TO : undefined;
       btn.disabled = true;
       try {
-        run = await runCrowd(gatewayKeys, pad.checked ? PAD_TO : undefined);
+        const completed = await runCrowd(gatewayKeys, requestedPad);
+        if (version !== requestVersion) return;
+        run = completed;
         renderCrowd(out, run);
         joinBtn.disabled = false;
         joinTimeBtn.disabled = false;
       } finally {
-        btn.disabled = false;
+        if (version === requestVersion) btn.disabled = false;
       }
     })();
   });
@@ -185,6 +191,8 @@ export function wireCorrelation(gatewayKeys: KeyPair): void {
   });
   pad.addEventListener('change', () => {
     // A padding change invalidates the current crowd — force a fresh run.
+    requestVersion += 1;
+    btn.disabled = false;
     run = null;
     joinBtn.disabled = true;
     joinTimeBtn.disabled = true;

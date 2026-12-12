@@ -220,7 +220,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // `index.html` ships only the hero and an empty `<main id="lab-main">`; every
   // panel is written into it by `src/main.ts`, so a navigation that resolves
   // proves nothing.
-  await expect(page.locator('#lab-main section.panel')).toHaveCount(9);
+  await expect(page.locator('#lab-main section.panel')).toHaveCount(10);
   await expect(page.locator('.party')).toHaveCount(4);
 
   // Defaults, asserted:
@@ -687,11 +687,29 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(status).toContainText('Step 1 of 9');
   await scanAt('empty query field — the lab falls back to its default request');
 
+  // ── Python Challenge: complete and fail-closed rendered states ───────────
+  await page.locator('#student-exercise').selectOption('relay-size');
+  await page.locator('#student-worked > summary').click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await scanAt('Challenge completed with the unique-size observer');
+
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    return 2\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await scanAt('Challenge rejected a wrong return type');
+
   // ── Every disclosure, opened the way a reader opens it ───────────────────
-  const count = await page.locator('details').count();
+  const disclosures = page.locator('#lab-main > section:not(#challenge) details');
+  const count = await disclosures.count();
   expect(count, 'the four expert disclosures').toBe(4);
   for (let i = 0; i < count; i++) {
-    const d = page.locator('details').nth(i);
+    const d = disclosures.nth(i);
     await d.locator('> summary').click();
     await expect(d).toHaveAttribute('open', '');
     await scanAt(`disclosure ${i + 1} of ${count} open`);

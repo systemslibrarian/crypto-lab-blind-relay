@@ -24,9 +24,10 @@ export function collusionPanel(): string {
     <details class="expert">
       <summary>Why this is the honest headline, not a footnote</summary>
       <p class="note">OHTTP relies on two independent operators and a request that carries no identifying state.
-      Contrast information-theoretic PIR (<a href="${LABS.patronShield}">patron-shield</a>,
-      <a href="${LABS.obliviousShelf}">oblivious-shelf</a>), where even unbounded computation by fewer than all
-      servers reveals nothing — no promise required, only non-collusion of <em>any</em> one server out of n.
+      Contrast the replicated information-theoretic PIR baseline (<a href="${LABS.patronShield}">patron-shield</a>,
+      <a href="${LABS.obliviousShelf}">oblivious-shelf</a>), where the selected record stays hidden when at least
+      one of the named servers does not collude, even against unbounded computation. That protects a record index,
+      not the client’s network identity.
       OHTTP accepts the weaker assumption to get something PIR cannot offer: general HTTP to unmodified targets
       at one extra hop of cost.</p>
     </details>

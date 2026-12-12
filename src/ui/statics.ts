@@ -23,9 +23,10 @@ export function introPanel(): string {
 export function comparisonPanel(): string {
   return `
   <section class="panel" aria-labelledby="cmp-h">
-    <h2 id="cmp-h">Where this sits: OHTTP vs VPN vs Tor vs IT-PIR</h2>
-    <p class="panel-lede">Four ways to stop a server from knowing who asked. They differ in what is hidden,
-    from whom, and — most importantly — in what you have to <em>assume</em> for the guarantee to hold.</p>
+    <h2 id="cmp-h">Where this sits: OHTTP vs VPN vs Tor vs replicated multi-server PIR</h2>
+    <p class="panel-lede">Four privacy architectures with different goals. OHTTP, VPNs and Tor change which
+    network party sees a client address; the replicated PIR baseline hides which record a known client selected.
+    Each column names what is hidden, from whom, and what assumption its stated guarantee needs.</p>
     <div class="cmp-wrap" role="region" aria-label="Comparison of privacy architectures" tabindex="0">
       <table class="cmp">
         <caption class="note" style="text-align:left;padding:0 0 .4rem">Trust assumptions compared — the row that decides everything is what you must assume.</caption>
@@ -35,7 +36,7 @@ export function comparisonPanel(): string {
             <th scope="col">OHTTP (this lab)</th>
             <th scope="col">VPN / trusted proxy</th>
             <th scope="col">Tor (onion routing)</th>
-            <th scope="col">IT-PIR (multi-server)</th>
+            <th scope="col">Replicated multi-server PIR (index privacy)</th>
           </tr>
         </thead>
         <tbody>
@@ -44,21 +45,21 @@ export function comparisonPanel(): string {
             <td>the relay only</td>
             <td>the VPN operator</td>
             <td>the guard node only</td>
-            <td>every server (identity is not hidden)</td>
+            <td>every server — this baseline hides the selected index, not the client’s network identity</td>
           </tr>
           <tr>
             <th scope="row">Who sees your request</th>
             <td>the gateway + target only</td>
             <td>the destination (and the VPN, unless TLS inside)</td>
             <td>the destination; the exit can also read plain HTTP, while HTTPS protects the request contents</td>
-            <td><strong>no server</strong> — each sees a query that is statistically independent of what you fetched</td>
+            <td>each server sees a query share that is statistically independent of the selected record in the named baseline</td>
           </tr>
           <tr class="this-row">
             <th scope="row">What you must assume</th>
             <td><strong>2 specific parties do not collude</strong> — an organizational promise</td>
             <td>1 party is fully honest (it sees both facts)</td>
             <td>observation of the entry and exit traffic cannot be combined to link the endpoints</td>
-            <td>at least 1 of n servers is honest — <em>information-theoretic</em>, holds against unlimited computation</td>
+            <td>for the replicated n-server baseline shown, at least 1 server does not collude — index privacy is <em>information-theoretic</em></td>
           </tr>
           <tr>
             <th scope="row">If the assumption fails</th>
@@ -72,7 +73,7 @@ export function comparisonPanel(): string {
             <td>one relay hop; this suite adds 55 bytes to the binary request before padding (7-byte header, 32-byte encapsulated key, 16-byte tag)</td>
             <td>one extra hop</td>
             <td>3+ hops, high latency</td>
-            <td>every server scans the whole database per query</td>
+            <td>the no-preprocessing baseline has each server scan the database per query; other PIR designs make different preprocessing and state tradeoffs</td>
           </tr>
         </tbody>
       </table>

@@ -59,6 +59,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run test:python
       - run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium

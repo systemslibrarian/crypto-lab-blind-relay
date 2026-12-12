@@ -21,6 +21,8 @@ The cryptography is real and runs in your tab:
   RFC 9458 Appendix A test vector.
 - **Binary HTTP (RFC 9292)** — a hand-rolled known-length codec covering exactly the messages the
   demo sends (not a conformance suite).
+- **Challenge** — write a Python observer against fresh two-client OHTTP games and measure when
+  separated, colluded, size-leaking, or timing-leaking operator records identify the sender.
 
 The **network is simulated**: all four parties live in one page, and the IP addresses are
 RFC 5737 documentation placeholders. The relay and gateway must operate independently. Request content and observable metadata can still link exchanges.
@@ -50,6 +52,8 @@ RFC 5737 documentation placeholders. The relay and gateway must operate independ
 6. **OHTTP vs VPN vs Tor vs IT-PIR** — what each hides, from whom, under what assumption, at what
    cost, and how the protected information differs.
 7. **OHTTP in practice and related designs** — Firefox Suggest, Apple iCloud Private Relay and Privacy Pass tokens.
+8. **Challenge** — write `adversary(oracle) -> int`, then compare exact chance in the equalized
+   log-only game with the deliberately linked collusion, unique-size, and sparse-timing controls.
 
 ## When to Use It
 
@@ -95,6 +99,7 @@ cd crypto-lab-blind-relay
 npm install
 npm run dev        # Vite dev server
 npm test           # crypto vectors and module-resolution controls (Vitest)
+npm run test:python # native Challenge kit and shared fixtures
 npm run build      # typecheck + production build
 npm run test:a11y  # WCAG 2.1 A/AA gate, dark theme, desktop and phone (Playwright)
 ```
@@ -105,6 +110,35 @@ locked Noble packages in either layout. Vite deduplicates those packages so
 installing dependencies in the sibling checkout does not change the build graph.
 An HPKE source update requires reviewing the new commit and rerunning the
 crypto, build and browser gates before changing the workflow pin.
+
+The panel links a dependency-free `blind-relay-python-kit.zip` containing
+`oracle.py`, `run_game.py`, starters, solutions, shared fixtures, tests, and a
+README. The native kit mirrors the browser game contract without attempting a
+second HPKE implementation; the browser remains the authoritative real-crypto
+oracle.
+
+## Primary Sources
+
+- **The knowledge split, collusion, and Challenge.** M. Thomson and C. A. Wood,
+  “Oblivious HTTP,” RFC 9458, 2024.
+  [doi:10.17487/rfc9458](https://doi.org/10.17487/rfc9458)
+- **HPKE sealing, opening, tamper failure, and key schedules.** R. Barnes,
+  K. Bhargavan, B. Lipp and C. Wood, “Hybrid Public Key Encryption,” RFC 9180,
+  2022. [doi:10.17487/rfc9180](https://doi.org/10.17487/rfc9180)
+- **The two-operator privacy model.** Sudheesh Singanamalla, Suphanat
+  Chunhapanya, Jonathan Hoyland, Marek Vavruša, Tanya Verma, Peter Wu, Marwan
+  Fayed, Kurtis Heimerl, Nick Sullivan and Christopher Wood, “Oblivious DNS
+  over HTTPS (ODoH): A Practical Privacy Enhancement to DNS,” Proceedings on
+  Privacy Enhancing Technologies 2021(4), 2021, pp. 575–592.
+  [doi:10.2478/popets-2021-0085](https://doi.org/10.2478/popets-2021-0085)
+- **Size and timing interpretation.** Sandra Siby, Marc Juarez, Claudia Diaz,
+  Narseo Vallina-Rodriguez and Carmela Troncoso, “Encrypted DNS --> Privacy? A
+  Traffic Analysis Perspective,” Proceedings 2020 Network and Distributed
+  System Security Symposium, 2020.
+  [doi:10.14722/ndss.2020.24301](https://doi.org/10.14722/ndss.2020.24301)
+- **HPKE proof scope.** Benjamin Lipp, “An Analysis of Hybrid Public Key
+  Encryption,” Cryptology ePrint Archive, Report 2020/243, 2020.
+  [Official source (no DOI)](https://eprint.iacr.org/2020/243)
 
 ## Related Demos
 
@@ -118,7 +152,7 @@ crypto, build and browser gates before changing the workflow pin.
 
 ## Build & Verify
 
-- **62 Vitest unit tests**, all passing: **17 known-answer tests against the RFC 9458 Appendix A
+- **73 Vitest unit tests**, all passing: **17 known-answer tests against the RFC 9458 Appendix A
   vector** (`src/ohttp/kat.test.ts` — key config bytes, BHTTP encodings, `info` construction,
   request decapsulation + ciphertext reproduction, response secret/salt/prk/key/nonce, and the
   full encapsulated response), plus BHTTP round-trips, varint and padding checks, fail-closed
@@ -127,7 +161,9 @@ crypto, build and browser gates before changing the workflow pin.
   timing join (defeats padding; reports ambiguity instead of guessing when arrivals overlap),
   and two module-resolution controls proving the consumed source shares the consumer's
   locked package, with a negative control that resolves a second instance without deduplication.
-- **15 Playwright e2e tests**: a WCAG 2.1 A/AA gate that drives the lab the way a visitor drives it
+- **4 Python kit tests** pin the shared browser/native fixtures, fail-closed contract,
+  fresh-state sampling, exact linked-view outcomes, and chance control.
+- **25 Playwright e2e tests**: a WCAG 2.1 A/AA gate that drives the lab the way a visitor drives it
   — an exchange sealed and walked through all nine pipeline steps, auto-play started and paused,
   collusion flipped on and off, four clients simulated and joined on size and on timing with padding
   off and then on, all three attacks fired, the request re-run as a POST under ChaCha20-Poly1305,

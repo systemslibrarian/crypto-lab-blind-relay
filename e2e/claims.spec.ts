@@ -588,3 +588,15 @@ test('the comparison table states an assumption for each of the four architectur
   await expect(assume.nth(0)).toContainText('2 specific parties do not collude');
   await expect(assume.nth(3)).toContainText('information-theoretic');
 });
+
+test('changing padding retires an in-flight crowd result before it can overwrite the new state', async ({ page }) => {
+  await page.goto('.');
+  await page.locator('#crowd-btn').click();
+  await page.locator('#crowd-pad').check();
+  await expect(page.locator('#crowd-out')).toContainText('Padding ON');
+  await page.waitForTimeout(500);
+  await expect(page.locator('#crowd-out')).toContainText('Padding ON');
+  await expect(page.locator('#crowd-out .sched-grid')).toHaveCount(0);
+  await expect(page.locator('#crowd-join')).toBeDisabled();
+  await expect(page.locator('#crowd-join-time')).toBeDisabled();
+});

@@ -2,6 +2,8 @@ import { defineConfig } from 'vitest/config';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,6 +24,13 @@ if (!hubHpke) {
 
 export default defineConfig({
   base: '/crypto-lab-blind-relay/',
+  plugins: [
+    pyodideAssets(),
+    pythonKit({
+      fileName: 'blind-relay-python-kit.zip',
+      prefix: 'blind-relay-python-kit',
+    }),
+  ],
   resolve: {
     alias: { '@hub/hpke': hubHpke },
     // Imported HPKE source must use this consumer's locked dependencies, even
@@ -30,6 +39,8 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
+    sourcemap: true,
+    rollupOptions: { input: { index: 'index.html' } },
   },
   server: {
     fs: { allow: [here, path.resolve(here, '..')] },

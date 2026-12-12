@@ -130,6 +130,25 @@ body {
 .whatnot { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .whatnot li { margin: 0.25rem 0; color: var(--text-dim); font-size: 0.9rem; }
 
+.challenge-callout { max-width: 52rem; }
+.challenge-callout a { color: var(--accent-text); font-weight: 700; }
+.challenge-host { --accent-ink: #ffffff; scroll-margin-top: 5rem; }
+.challenge-host.student-workspace { padding: 0; overflow: hidden; }
+
+.lecture-reading {
+  margin: 0 0 2.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  scroll-margin-top: 5rem;
+}
+.lecture-reading > p { max-width: 78ch; color: var(--text-dim); }
+.reading-list { margin: 1rem 0 0; padding-left: 1.35rem; }
+.reading-list li { margin: 0 0 1rem; overflow-wrap: anywhere; }
+.reading-refs { display: block; color: var(--accent-text); font-weight: 700; }
+.reading-why { margin: 0.35rem 0 0; color: var(--text-dim); font-size: 0.88rem; }
+
 /* ---- Controls ---- */
 .controls {
   display: flex;

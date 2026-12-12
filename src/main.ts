@@ -1,4 +1,5 @@
 import './styles.css';
+import 'crypto-lab-hidden-bit/experiments/style.css';
 import { generateKeyPair } from '@hub/hpke/dhkem';
 import { AEAD_AES_128_GCM, AEAD_CHACHA20_POLY1305, type AeadId } from '@hub/hpke/consts';
 import { runExchange, type Exchange } from './relay/exchange';
@@ -9,6 +10,8 @@ import { correlationPanel, wireCorrelation } from './ui/correlation';
 import { attackLeakedKey, attackTamper, attackWrongKey, breakItPanel } from './ui/breakit';
 import { renderSchedules, schedulePanel } from './ui/schedule';
 import { comparisonPanel, honestyPanel, introPanel, realWorldPanel } from './ui/statics';
+import { readingSectionMarkup } from './reading';
+import { mountBlindRelayChallenge } from './student-challenge';
 
 // One gateway key pair per session (as deployed gateways rotate slowly);
 // every request still gets a fresh ephemeral client key inside HPKE.
@@ -31,7 +34,24 @@ byId('lab-main').innerHTML =
   schedulePanel() +
   comparisonPanel() +
   realWorldPanel() +
-  honestyPanel();
+  honestyPanel() +
+  '<section class="panel challenge-host" id="challenge" aria-label="Challenge"></section>';
+
+mountBlindRelayChallenge(byId('challenge'));
+
+const reading = byId('lecture-reading');
+const readingDocument = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
+reading.replaceChildren(...Array.from(readingDocument.body.childNodes));
+
+const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
+function activateChallengeHash(): void {
+  const sharedProgram = location.hash.startsWith('#share=');
+  if (!sharedProgram && !challengeHashes.has(location.hash)) return;
+  if (!sharedProgram && location.hash !== '#challenge') history.replaceState(null, '', '#challenge');
+  requestAnimationFrame(() => byId('challenge').scrollIntoView({ block: 'start' }));
+}
+activateChallengeHash();
+window.addEventListener('hashchange', activateChallengeHash);
 
 const runBtn = byId<HTMLButtonElement>('run-btn');
 const playBtn = byId<HTMLButtonElement>('play-btn');

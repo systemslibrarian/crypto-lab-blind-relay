@@ -3,4 +3,6 @@ dist/
 test-results/
 playwright-report/
 hub/
+__pycache__/
+*.pyc
 chat.md
