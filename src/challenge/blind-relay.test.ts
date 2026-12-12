@@ -101,7 +101,7 @@ describe('Blind Relay Challenge', () => {
         randomByte: () => values.shift()!,
         observe: async (padTo) => {
           observed.push(padTo);
-          return padTo === undefined
+          return mode === 'size'
             ? { sensitiveSize: 112, routineSize: 96 }
             : { sensitiveSize: 311, routineSize: 311 };
         },
@@ -123,6 +123,7 @@ describe('Blind Relay Challenge', () => {
   it('fails closed on malformed, repeated and post-game calls and wrong results', async () => {
     const malformed = await createBlindRelayChallenge('equalized', platform(0, false));
     await expect(malformed.oracles.view(1)).rejects.toThrow(/view\(None\)/);
+    await expect(malformed.oracles.view(null)).rejects.toThrow(/view\(None\)/);
     expect(() => malformed.parseResult('0')).toThrow(/integer 0 or 1/);
     expect(() => malformed.parseResult(true)).toThrow(/integer 0 or 1/);
 
