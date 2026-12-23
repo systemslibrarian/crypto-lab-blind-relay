@@ -143,36 +143,6 @@ README. The native kit mirrors the browser game contract without attempting a
 second HPKE implementation; the browser remains the authoritative real-crypto
 oracle.
 
-## Further Reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
-
-- **Oblivious HTTP specification.** M. Thomson and C. A. Wood, “Oblivious HTTP,” RFC 9458, 2024. [doi:10.17487/rfc9458](https://doi.org/10.17487/rfc9458). The knowledge split, live: Sections 4.1–4.4 define the request and response encapsulations reproduced by the live exchange. The collusion toggle: Sections 6 and 7 identify request-state, configuration-consistency and collusion limits that cryptographic sealing does not remove. Challenge: Section 6 says that the relay knows who sends a request but cannot read it, that the gateway learns only the relay and the decrypted request, and that the same operator must not run both. Its part on traffic analysis says that the time at which messages are sent can let an observer match them, and that padding makes traffic analysis less effective.
-- **HPKE specification.** R. Barnes, K. Bhargavan, B. Lipp and C. Wood, “Hybrid Public Key Encryption,” RFC 9180, 2022. [doi:10.17487/rfc9180](https://doi.org/10.17487/rfc9180). The knowledge split, live: Sections 5.1–5.3 define the HPKE setup, sealing and opening operations underneath the OHTTP envelope. Break it yourself: The authenticated-decryption rules explain the wrong-key and tampered-ciphertext failures in this exhibit.
-- **Origin of untraceable communication.** David Chaum, “Untraceable Electronic Mail, Return Addresses, and Digital Pseudonyms,” Communications of the ACM 24(2), 1981, pp. 84–90. [doi:10.1145/358549.358563](https://doi.org/10.1145/358549.358563). Presents a technique based on public-key cryptography that lets an electronic mail system hide who a participant communicates with, as well as the content, over an unsecured network and without a universally trusted authority. That is the question this lab asks, how to keep who asked apart from what was asked; OHTTP answers it with a relay, a gateway and HPKE.
-- **The two-operator privacy model.** Sudheesh Singanamalla, Suphanat Chunhapanya, Jonathan Hoyland, Marek Vavruša, Tanya Verma, Peter Wu, Marwan Fayed, Kurtis Heimerl, Nick Sullivan and Christopher Wood, “Oblivious DNS over HTTPS (ODoH): A Practical Privacy Enhancement to DNS,” Proceedings on Privacy Enhancing Technologies 2021(4), 2021, pp. 575–592. [doi:10.2478/popets-2021-0085](https://doi.org/10.2478/popets-2021-0085). The collusion toggle: The privacy model separates client identity from query content and states the non-collusion boundary for the proxy and target. Correlation without collusion: The deployment analysis treats ingress/egress correlation as outside the two-party protocol guarantee.
-- **Traffic analysis of encrypted DNS.** Sandra Siby, Marc Juarez, Claudia Diaz, Narseo Vallina-Rodriguez and Carmela Troncoso, “Encrypted DNS --> Privacy? A Traffic Analysis Perspective,” Proceedings 2020 Network and Distributed System Security Symposium, 2020. [doi:10.14722/ndss.2020.24301](https://doi.org/10.14722/ndss.2020.24301). Correlation without collusion: The traffic-analysis model and padding experiments show why encrypted size and ordering metadata require dataset-scoped claims. Challenge: This paper shows that an observer of encrypted DNS traffic can still often tell which domain a user looked up, and that the standard padding schemes were not effective against this. The two-request games here are much simpler than its measurements.
-- **Traffic analysis of a low-latency network.** Steven J. Murdoch and George Danezis, “Low-Cost Traffic Analysis of Tor,” 2005 IEEE Symposium on Security and Privacy, 2005, pp. 183–195. [doi:10.1109/sp.2005.12](https://doi.org/10.1109/sp.2005.12). Shows that Tor’s low latency leaves it open to traffic analysis, and that an adversary with only a partial view of the network can still infer which relays carry a stream and link unrelated streams back to the same initiator; the authors expect the techniques to apply to any low-latency anonymous network. An OHTTP relay also forwards each request at once, which is why the timing join in Correlation without collusion still names every client after padding.
-- **Traffic correlation by realistic adversaries.** Aaron Johnson, Chris Wacek, Rob Jansen, Micah Sherr and Paul Syverson, “Users Get Routed: Traffic Correlation on Tor by Realistic Adversaries,” Proceedings of the 2013 ACM SIGSAC Conference on Computer and Communications Security (CCS 2013), pp. 337–348. [doi:10.1145/2508859.2516651](https://doi.org/10.1145/2508859.2516651). Measures how exposed typical Tor users are to traffic correlation by realistic adversaries, from Tor relays to autonomous systems and Internet exchange points, and finds them far more susceptible to compromise than earlier work indicated. This is the risk that the comparison table names in its Tor column: when observations of the entry and the exit traffic can be combined, they reveal who talked to whom.
-- **HPKE proof scope.** Benjamin Lipp, “An Analysis of Hybrid Public Key Encryption,” Cryptology ePrint Archive, Report 2020/243, 2020. [IACR ePrint 2020/243](https://eprint.iacr.org/2020/243). Two directions, two key schedules: The one-message and exporter-secret analysis states the assumptions behind the request context and exported response schedule. Honest scoping: The proof scope covers protocol properties under explicit assumptions, not formal verification of this TypeScript implementation.
-
-<!-- END GENERATED FURTHER READING -->
-
-## Related Demos
-
-<!-- BEGIN GENERATED RELATED DEMOS -->
-
-- [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/)
-- [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/)
-- [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/)
-- [Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/)
-- [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/)
-- [Privacy Pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/)
-
-<!-- END GENERATED RELATED DEMOS -->
-
 ## Build & Verify
 
 - **78 Vitest unit tests**, all passing: **17 known-answer tests against the RFC 9458 Appendix A
@@ -217,6 +187,36 @@ The research papers and specifications behind this lab: where each construction 
   (`e2e/student-challenge.spec.ts`) runs the worked solution, the chance-level controls and the
   refusals in the real panel, with Python in the browser.
 - Deploys via GitHub Actions Pages; unit tests and the accessibility gate block the deploy.
+
+## Further Reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Oblivious HTTP specification.** M. Thomson and C. A. Wood, “Oblivious HTTP,” RFC 9458, 2024. [doi:10.17487/rfc9458](https://doi.org/10.17487/rfc9458). The knowledge split, live: Sections 4.1–4.4 define the request and response encapsulations reproduced by the live exchange. The collusion toggle: Sections 6 and 7 identify request-state, configuration-consistency and collusion limits that cryptographic sealing does not remove. Challenge: Section 6 says that the relay knows who sends a request but cannot read it, that the gateway learns only the relay and the decrypted request, and that the same operator must not run both. Its part on traffic analysis says that the time at which messages are sent can let an observer match them, and that padding makes traffic analysis less effective.
+- **HPKE specification.** R. Barnes, K. Bhargavan, B. Lipp and C. Wood, “Hybrid Public Key Encryption,” RFC 9180, 2022. [doi:10.17487/rfc9180](https://doi.org/10.17487/rfc9180). The knowledge split, live: Sections 5.1–5.3 define the HPKE setup, sealing and opening operations underneath the OHTTP envelope. Break it yourself: The authenticated-decryption rules explain the wrong-key and tampered-ciphertext failures in this exhibit.
+- **Origin of untraceable communication.** David Chaum, “Untraceable Electronic Mail, Return Addresses, and Digital Pseudonyms,” Communications of the ACM 24(2), 1981, pp. 84–90. [doi:10.1145/358549.358563](https://doi.org/10.1145/358549.358563). Presents a technique based on public-key cryptography that lets an electronic mail system hide who a participant communicates with, as well as the content, over an unsecured network and without a universally trusted authority. That is the question this lab asks, how to keep who asked apart from what was asked; OHTTP answers it with a relay, a gateway and HPKE.
+- **The two-operator privacy model.** Sudheesh Singanamalla, Suphanat Chunhapanya, Jonathan Hoyland, Marek Vavruša, Tanya Verma, Peter Wu, Marwan Fayed, Kurtis Heimerl, Nick Sullivan and Christopher Wood, “Oblivious DNS over HTTPS (ODoH): A Practical Privacy Enhancement to DNS,” Proceedings on Privacy Enhancing Technologies 2021(4), 2021, pp. 575–592. [doi:10.2478/popets-2021-0085](https://doi.org/10.2478/popets-2021-0085). The collusion toggle: The privacy model separates client identity from query content and states the non-collusion boundary for the proxy and target. Correlation without collusion: The deployment analysis treats ingress/egress correlation as outside the two-party protocol guarantee.
+- **Traffic analysis of encrypted DNS.** Sandra Siby, Marc Juarez, Claudia Diaz, Narseo Vallina-Rodriguez and Carmela Troncoso, “Encrypted DNS --> Privacy? A Traffic Analysis Perspective,” Proceedings 2020 Network and Distributed System Security Symposium, 2020. [doi:10.14722/ndss.2020.24301](https://doi.org/10.14722/ndss.2020.24301). Correlation without collusion: The traffic-analysis model and padding experiments show why encrypted size and ordering metadata require dataset-scoped claims. Challenge: This paper shows that an observer of encrypted DNS traffic can still often tell which domain a user looked up, and that the standard padding schemes were not effective against this. The two-request games here are much simpler than its measurements.
+- **Traffic analysis of a low-latency network.** Steven J. Murdoch and George Danezis, “Low-Cost Traffic Analysis of Tor,” 2005 IEEE Symposium on Security and Privacy, 2005, pp. 183–195. [doi:10.1109/sp.2005.12](https://doi.org/10.1109/sp.2005.12). Shows that Tor’s low latency leaves it open to traffic analysis, and that an adversary with only a partial view of the network can still infer which relays carry a stream and link unrelated streams back to the same initiator; the authors expect the techniques to apply to any low-latency anonymous network. An OHTTP relay also forwards each request at once, which is why the timing join in Correlation without collusion still names every client after padding.
+- **Traffic correlation by realistic adversaries.** Aaron Johnson, Chris Wacek, Rob Jansen, Micah Sherr and Paul Syverson, “Users Get Routed: Traffic Correlation on Tor by Realistic Adversaries,” Proceedings of the 2013 ACM SIGSAC Conference on Computer and Communications Security (CCS 2013), pp. 337–348. [doi:10.1145/2508859.2516651](https://doi.org/10.1145/2508859.2516651). Measures how exposed typical Tor users are to traffic correlation by realistic adversaries, from Tor relays to autonomous systems and Internet exchange points, and finds them far more susceptible to compromise than earlier work indicated. This is the risk that the comparison table names in its Tor column: when observations of the entry and the exit traffic can be combined, they reveal who talked to whom.
+- **HPKE proof scope.** Benjamin Lipp, “An Analysis of Hybrid Public Key Encryption,” Cryptology ePrint Archive, Report 2020/243, 2020. [IACR ePrint 2020/243](https://eprint.iacr.org/2020/243). Two directions, two key schedules: The one-message and exporter-secret analysis states the assumptions behind the request context and exported response schedule. Honest scoping: The proof scope covers protocol properties under explicit assumptions, not formal verification of this TypeScript implementation.
+
+<!-- END GENERATED FURTHER READING -->
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/)
+- [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/)
+- [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/)
+- [Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/)
+- [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/)
+- [Privacy Pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 

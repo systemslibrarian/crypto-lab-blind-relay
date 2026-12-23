@@ -38,6 +38,42 @@ byId('lab-main').innerHTML =
 
 mountBlindRelayChallenge(byId('challenge'));
 
+// Exhibits 01 to 07 of the exhibit strip, in page order, found by their headings; each id is the
+// strip link's target (08 is #challenge).
+['pipe-h', 'collude-h', 'corr-h', 'break-h', 'sched-h', 'cmp-h', 'rw-h'].forEach((heading, index) => {
+  const section = byId('lab-main').querySelector(`:scope > section[aria-labelledby="${heading}"]`);
+  if (!section) throw new Error(`missing exhibit section for #${heading}`);
+  section.id = `exhibit-${index + 1}`;
+});
+
+// The exhibit strip underlines the exhibit being read: the last one whose top has passed just
+// under the sticky top bar (each target's scroll-margin-top is 5rem).
+function trackExhibitStrip(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let frame = 0;
+  const update = (): void => {
+    frame = 0;
+    let current = -1;
+    targets.forEach((target, index) => {
+      if (target && target.getBoundingClientRect().top <= 96) current = index;
+    });
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+}
+trackExhibitStrip();
+
 const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
 function activateChallengeHash(): void {
   const sharedProgram = location.hash.startsWith('#share=');
