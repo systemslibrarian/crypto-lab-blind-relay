@@ -14,7 +14,12 @@ class GameError(Exception):
     """A fail-closed game contract violation."""
 
 
-def build_view(mode, bit, candidate_swap, sensitive_size, routine_size, base_ms):
+def build_view(mode, bit, candidate_swap, sensitive_size, routine_size, base_ms, routine_first=False):
+    """Build the records that one construction gives the program.
+
+    routine_first matters only in the sparse-timing construction: the routine
+    request is then sent 20 ms before the sensitive one instead of 20 ms after.
+    """
     if mode not in MODES:
         raise GameError("Unknown construction.")
     if bit not in (0, 1) or type(bit) is not int:
@@ -22,8 +27,9 @@ def build_view(mode, bit, candidate_swap, sensitive_size, routine_size, base_ms)
     ips = list(reversed(CLIENT_IPS)) if candidate_swap else list(CLIENT_IPS)
     sensitive_ip = ips[bit]
     routine_ip = ips[1 - bit]
-    sensitive_at = base_ms
-    routine_at = base_ms + (20 if mode == "timing" else 0)
+    timing = mode == "timing"
+    sensitive_at = base_ms + (20 if timing and routine_first else 0)
+    routine_at = base_ms + (20 if timing and not routine_first else 0)
     relay_view = sorted(
         (
             {"client_ip": sensitive_ip, "size": sensitive_size, "at_ms": sensitive_at},
@@ -70,11 +76,12 @@ class RelayGame:
         self.bit = self._randbelow(2)
         swap = self._randbelow(2) == 1
         base_ms = self._randbelow(32)
+        routine_first = self._randbelow(2) == 1
         if mode == "size":
             sensitive_size, routine_size = SENSITIVE_SIZE, ROUTINE_SIZE
         else:
             sensitive_size = routine_size = PADDED_SIZE
-        self._view = build_view(mode, self.bit, swap, sensitive_size, routine_size, base_ms)
+        self._view = build_view(mode, self.bit, swap, sensitive_size, routine_size, base_ms, routine_first)
         self._viewed = False
         self._closed = False
         self._failure = None
@@ -91,6 +98,7 @@ class RelayGame:
             raise GameError("This game is already closed.")
 
     def view(self, argument):
+        """view(None) -> dict: the records of this construction. One call per game."""
         self._check_open()
         if argument is not None:
             self._fail(GameError("Call view(None)."))
@@ -116,5 +124,6 @@ def fixture_view(case):
         case["sensitive_size"],
         case["routine_size"],
         case["base_ms"],
+        case.get("routine_first", False),
     )
 

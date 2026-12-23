@@ -71,8 +71,14 @@ export const READING_DATA = {
       { paper: 'hpkeAnalysis', why: 'The proof scope covers protocol properties under explicit assumptions, not formal verification of this TypeScript implementation.' },
     ],
     challenge: [
-      { paper: 'ohttp', why: 'The games separate the relay view, gateway view and joined view according to the protocol’s stated roles.' },
-      { paper: 'traffic', why: 'Interpret the size and timing modes only inside their declared two-request schedule, not as a deployment deanonymization rate.' },
+      {
+        paper: 'ohttp',
+        why: 'Section 6 says that the relay knows who sends a request but cannot read it, that the gateway learns only the relay and the decrypted request, and that the same operator must not run both. Its part on traffic analysis says that the time at which messages are sent can let an observer match them, and that padding makes traffic analysis less effective.',
+      },
+      {
+        paper: 'traffic',
+        why: 'This paper shows that an observer of encrypted DNS traffic can still often tell which domain a user looked up, and that the standard padding schemes were not effective against this. The two-request games here are much simpler than its measurements.',
+      },
     ],
   },
   labels: {

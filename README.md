@@ -21,8 +21,9 @@ The cryptography is real and runs in your tab:
   RFC 9458 Appendix A test vector.
 - **Binary HTTP (RFC 9292)** — a hand-rolled known-length codec covering exactly the messages the
   demo sends (not a conformance suite).
-- **Challenge** — write a Python observer against fresh two-client OHTTP games and measure when
-  separated, colluded, size-leaking, or timing-leaking operator records identify the sender.
+- **Challenge** — write a Python program that reads the relay's and the gateway's records from
+  fresh two-client OHTTP games and names the client that sent a sensitive request. Four
+  constructions show which records protect the client and which records give the client away.
 
 The **network is simulated**: all four parties live in one page, and the IP addresses are
 RFC 5737 documentation placeholders. The relay and gateway must operate independently. Request content and observable metadata can still link exchanges.
@@ -52,8 +53,33 @@ RFC 5737 documentation placeholders. The relay and gateway must operate independ
 6. **OHTTP vs VPN vs Tor vs IT-PIR** — what each hides, from whom, under what assumption, at what
    cost, and how the protected information differs.
 7. **OHTTP in practice and related designs** — Firefox Suggest, Apple iCloud Private Relay and Privacy Pass tokens.
-8. **Challenge** — write `adversary(oracle) -> int`, then compare exact chance in the equalized
-   log-only game with the deliberately linked collusion, unique-size, and sparse-timing controls.
+8. **Challenge** — write `adversary(oracle) -> int` and measure how often it names the sender:
+   exactly half the time with equalized logs, and every time when the relay and the gateway join
+   their records, when the sizes differ, or when the times differ.
+
+## Challenge: find the sender from the operators' records
+
+In every game, two clients (candidate 0 and candidate 1) each send one real OHTTP request with
+new HPKE keys: the sensitive search "chest pain symptoms" and the routine search "tea". A hidden
+bit, drawn with `crypto.getRandomValues`, chooses which candidate sent the sensitive one.
+
+- **What the program receives:** `oracle.view(None)`, once per game. It returns the candidates
+  (`index`, `client_ip`), the relay's records (`client_ip`, `size`, `at_ms`), the gateway's records
+  (`request`, `size`, `at_ms`) and `joined_view`, which is empty unless the relay and the gateway
+  join their records.
+- **What it returns:** `0` or `1`, the index of the candidate that sent the sensitive request. A
+  game is won when the index is right. A second call, another argument, any other return value,
+  an error or a 4-second timeout stops the run with an error; it never counts as a win.
+- **The four constructions and the predicted success rates:** equalized logs (padding, same
+  arrival time, no collusion): exactly 1/2 for every program. Relay and gateway join records:
+  exactly 1. Unique ciphertext size (no padding): exactly 1 by matching the sizes in the two logs.
+  Sparse simulated timing (padding, but the requests are 20 ms apart and either may go first):
+  exactly 1 by matching each relay time to the gateway time 2 ms later; a program that looks only
+  at the relay's clock is right half the time.
+- **The kit:** the panel links `blind-relay-python-kit.zip` with `run_game.py`, the starter, the
+  worked solution, the shared fixtures and the kit's tests (`python/` in this repository). It
+  plays the same games without rebuilding HPKE: it uses the ciphertext sizes that the page
+  measures (311 bytes padded; 112 and 96 bytes unpadded).
 
 ## When to Use It
 
@@ -152,7 +178,7 @@ oracle.
 
 ## Build & Verify
 
-- **73 Vitest unit tests**, all passing: **17 known-answer tests against the RFC 9458 Appendix A
+- **78 Vitest unit tests**, all passing: **17 known-answer tests against the RFC 9458 Appendix A
   vector** (`src/ohttp/kat.test.ts` — key config bytes, BHTTP encodings, `info` construction,
   request decapsulation + ciphertext reproduction, response secret/salt/prk/key/nonce, and the
   full encapsulated response), plus BHTTP round-trips, varint and padding checks, fail-closed
@@ -161,9 +187,16 @@ oracle.
   timing join (defeats padding; reports ambiguity instead of guessing when arrivals overlap),
   and two module-resolution controls proving the consumed source shares the consumer's
   locked package, with a negative control that resolves a second instance without deduplication.
-- **4 Python kit tests** pin the shared browser/native fixtures, fail-closed contract,
-  fresh-state sampling, exact linked-view outcomes, and chance control.
-- **25 Playwright e2e tests**: a WCAG 2.1 A/AA gate that drives the lab the way a visitor drives it
+  The 13 Challenge tests (`src/challenge/blind-relay.test.ts`) check the shared fixtures, every
+  construction for both hidden candidates, the random timing order, that the relay's records alone
+  and the gateway's records alone say nothing about the hidden candidate, the refusals, the result
+  texts and the transcript. `npm run test:student-mutations` makes 14 deliberate mistakes in the game
+  and checks that the owning test catches each one.
+- **12 Python kit tests** pin the shared browser/native fixtures, the refusals (also when the
+  program catches them), the oracle that offers `view` and nothing else, answers read as on the
+  page, fresh random draws, the exact linked-view outcomes, the chance-level controls and the
+  `run_game.py` command.
+- **27 Playwright e2e tests**: a WCAG 2.1 A/AA gate that drives the lab the way a visitor drives it
   — an exchange sealed and walked through all nine pipeline steps, auto-play started and paused,
   collusion flipped on and off, four clients simulated and joined on size and on timing with padding
   off and then on, all three attacks fired, the request re-run as a POST under ChaCha20-Poly1305,
@@ -183,7 +216,9 @@ oracle.
   crowd's wire size equals the pad target plus the overhead a different exhibit displayed, the
   leaked-key attack reproduces the client's BHTTP bytes exactly, both fail-closed attacks reach a
   real `OpenError` and say why, the collusion join quotes the relay's WHO and the gateway's WHAT,
-  and every correlation counter matches the log rows it claims to summarise.
+  and every correlation counter matches the log rows it claims to summarise. The Challenge spec
+  (`e2e/student-challenge.spec.ts`) runs the worked solution, the chance-level controls and the
+  refusals in the real panel, with Python in the browser.
 - Deploys via GitHub Actions Pages; unit tests and the accessibility gate block the deploy.
 
 ---

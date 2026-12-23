@@ -105,6 +105,59 @@
       ],
       "joined_view": []
     }
+  },
+  {
+    "name": "sparse-timing-routine-sent-first-candidate-zero",
+    "mode": "timing",
+    "bit": 0,
+    "candidate_swap": false,
+    "sensitive_size": 311,
+    "routine_size": 311,
+    "base_ms": 3,
+    "routine_first": true,
+    "view": {
+      "mode": "timing",
+      "projection": "separate equal-size logs with a sparse simulated clock",
+      "candidates": [
+        { "index": 0, "client_ip": "203.0.113.7" },
+        { "index": 1, "client_ip": "203.0.113.21" }
+      ],
+      "relay_view": [
+        { "client_ip": "203.0.113.21", "size": 311, "at_ms": 3 },
+        { "client_ip": "203.0.113.7", "size": 311, "at_ms": 23 }
+      ],
+      "gateway_view": [
+        { "request": "routine", "size": 311, "at_ms": 5 },
+        { "request": "sensitive", "size": 311, "at_ms": 25 }
+      ],
+      "joined_view": []
+    }
+  },
+  {
+    "name": "equalized-ignores-the-timing-order-bit",
+    "mode": "equalized",
+    "bit": 1,
+    "candidate_swap": true,
+    "sensitive_size": 311,
+    "routine_size": 311,
+    "base_ms": 0,
+    "routine_first": true,
+    "view": {
+      "mode": "equalized",
+      "projection": "separate equal-size, equal-schedule logs",
+      "candidates": [
+        { "index": 0, "client_ip": "203.0.113.21" },
+        { "index": 1, "client_ip": "203.0.113.7" }
+      ],
+      "relay_view": [
+        { "client_ip": "203.0.113.21", "size": 311, "at_ms": 0 },
+        { "client_ip": "203.0.113.7", "size": 311, "at_ms": 0 }
+      ],
+      "gateway_view": [
+        { "request": "routine", "size": 311, "at_ms": 2 },
+        { "request": "sensitive", "size": 311, "at_ms": 2 }
+      ],
+      "joined_view": []
+    }
   }
 ]
-

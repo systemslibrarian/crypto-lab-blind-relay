@@ -19,6 +19,13 @@ export interface ViewInput {
   readonly sensitiveSize: number;
   readonly routineSize: number;
   readonly baseMs: number;
+  /**
+   * Sparse-timing construction only: the routine request is sent 20 ms before
+   * the sensitive one instead of 20 ms after it. A fresh random bit chooses
+   * this in every game, so the relay's records alone say nothing about which
+   * client sent the sensitive request; only the 2 ms match with the gateway does.
+   */
+  readonly routineFirst?: boolean;
 }
 
 export interface BlindRelayView {
@@ -47,8 +54,9 @@ export function buildChallengeView(input: ViewInput): BlindRelayView {
   const sensitiveIp = ips[input.bit]!;
   const routineIp = ips[1 - input.bit]!;
   const separatedTiming = input.mode === 'timing';
-  const sensitiveAt = input.baseMs;
-  const routineAt = input.baseMs + (separatedTiming ? 20 : 0);
+  const routineFirst = separatedTiming && input.routineFirst === true;
+  const sensitiveAt = input.baseMs + (separatedTiming && routineFirst ? 20 : 0);
+  const routineAt = input.baseMs + (separatedTiming && !routineFirst ? 20 : 0);
   const relayView = sortedRelay([
     { client_ip: sensitiveIp, size: input.sensitiveSize, at_ms: sensitiveAt },
     { client_ip: routineIp, size: input.routineSize, at_ms: routineAt },
@@ -146,6 +154,7 @@ export async function createBlindRelayChallenge(
     sensitiveSize: sizes.sensitiveSize,
     routineSize: sizes.routineSize,
     baseMs: platform.randomByte() % 32,
+    routineFirst: (platform.randomByte() & 1) === 1,
   });
   const transcript: StudentQuery[] = [];
   let viewed = false;
@@ -168,7 +177,7 @@ export async function createBlindRelayChallenge(
         viewed = true;
         transcript.push({
           method: 'view',
-          input: 'one binary OHTTP log projection',
+          input: 'None',
           output: view.projection,
         });
         return structuredClone(view) as unknown as WireValue;

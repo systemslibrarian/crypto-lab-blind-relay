@@ -39,6 +39,12 @@ const owners = {
   'candidate roster order fixed': 'samples the hidden candidate and roster order from independent platform bytes',
   'forgotten sticky failure': 'fails closed on malformed, repeated and post-game calls and wrong results',
   'game stays open after finish': 'fails closed on malformed, repeated and post-game calls and wrong results',
+  'timing order fixed to sensitive first': 'samples which request the sparse clock sends first from its own platform byte',
+  'projection ignores the timing order': 'reproduces every shared browser/Python fixture',
+  'relay log keeps the sending order': 'keeps the hidden candidate out of the relay records alone and the gateway records alone',
+  'result parser accepts booleans': 'fails closed on malformed, repeated and post-game calls and wrong results',
+  'result titles swapped': 'explains each result in plain words and records only the view name before scoring',
+  'transcript names the hidden candidate': 'explains each result in plain words and records only the view name before scoring',
 };
 
 const mutations = [
@@ -64,6 +70,30 @@ const mutations = [
     [[C, 'const candidateSwap = (platform.randomByte() & 1) === 1;', 'const candidateSwap = (platform.randomByte() & 0) === 1;']],
   ],
   ['forgotten sticky failure', [[C, 'if (failure) throw failure;', 'if (false) throw failure;']]],
+  [
+    'timing order fixed to sensitive first',
+    [[C, 'routineFirst: (platform.randomByte() & 1) === 1,', 'routineFirst: (platform.randomByte() & 0) === 1,']],
+  ],
+  [
+    'projection ignores the timing order',
+    [[C, "const routineFirst = separatedTiming && input.routineFirst === true;", "const routineFirst = separatedTiming && input.routineFirst === undefined;"]],
+  ],
+  [
+    'relay log keeps the sending order',
+    [[C, 'return [...rows].sort((left, right) => left.client_ip.localeCompare(right.client_ip));', 'return [...rows];']],
+  ],
+  [
+    'result parser accepts booleans',
+    [[C, 'if (raw === 0 || raw === 1) return raw;', 'if (raw === 0 || raw === 1) return raw;\n  if (typeof raw === \'boolean\') return raw ? 1 : 0;']],
+  ],
+  [
+    'result titles swapped',
+    [[C, "title: guess === bit ? 'Correct candidate' : 'Incorrect candidate',", "title: guess === bit ? 'Incorrect candidate' : 'Correct candidate',"]],
+  ],
+  [
+    'transcript names the hidden candidate',
+    [[C, 'output: view.projection,', 'output: `${view.projection} (candidate ${bit})`,']],
+  ],
   [
     'game stays open after finish',
     [[C, "if (closed) throw new Error('This game is already closed.');", "if (closed && failure) throw new Error('This game is already closed.');"]],

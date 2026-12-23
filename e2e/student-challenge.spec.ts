@@ -4,18 +4,32 @@ import { assertThisLab } from './identity';
 
 const SOLUTION = `def adversary(oracle) -> int:
     view = oracle.view(None)
-    candidates = {row["client_ip"]: row["index"] for row in view["candidates"]}
+    # The relay knows each client address. Map it to the candidate index.
+    index_of = {row["client_ip"]: row["index"] for row in view["candidates"]}
+    # Collusion: the joined records already pair an address with its request.
     if view["joined_view"]:
         row = next(row for row in view["joined_view"] if row["request"] == "sensitive")
-        return candidates[row["client_ip"]]
+        return index_of[row["client_ip"]]
+    # The gateway knows which request is sensitive, but not who sent it.
     target = next(row for row in view["gateway_view"] if row["request"] == "sensitive")
     if view["mode"] == "size":
+        # Without padding, a request has the same ciphertext size in both logs.
         row = next(row for row in view["relay_view"] if row["size"] == target["size"])
-        return candidates[row["client_ip"]]
+        return index_of[row["client_ip"]]
     if view["mode"] == "timing":
+        # A request reaches the gateway 2 ms after the relay: take the closest relay time.
         row = min(view["relay_view"], key=lambda item: abs(target["at_ms"] - item["at_ms"]))
-        return candidates[row["client_ip"]]
+        return index_of[row["client_ip"]]
+    # Equal sizes and equal times: nothing links the two logs. Any guess is right half the time.
     return 0
+`;
+
+// The control: the timing join without the gateway. It guesses that the earlier relay row is sensitive.
+const EARLIEST_RELAY_ROW = `def adversary(oracle) -> int:
+    view = oracle.view(None)
+    index_of = {row["client_ip"]: row["index"] for row in view["candidates"]}
+    row = min(view["relay_view"], key=lambda item: item["at_ms"])
+    return index_of[row["client_ip"]]
 `;
 
 async function enter(page: Page): Promise<void> {
@@ -88,6 +102,32 @@ test.describe.serial('shared Python Challenge', () => {
     }
   });
 
+  test('without the join, the relay clock alone and the equalized logs stay at chance', async ({ page }) => {
+    // 200 fair games: a program with no link wins Binomial(200, 1/2) games, mean 100 and standard
+    // deviation about 7. The bounds 60 and 140 are more than 5.6 standard deviations away.
+    await enter(page);
+    await select(page, 'relay-timing');
+    await page.locator('#student-code').fill(EARLIEST_RELAY_ROW);
+    const earliest = await runBatch(page, 200);
+    expect(earliest).toBeGreaterThan(60);
+    expect(earliest).toBeLessThan(140);
+    await select(page, 'relay-equalized');
+    await page.locator('#student-code').fill(SOLUTION);
+    const equalized = await runBatch(page, 200);
+    expect(equalized).toBeGreaterThan(60);
+    expect(equalized).toBeLessThan(140);
+  });
+
+  test('the quick reference describes view and a 0 or 1 answer, not another game', async ({ page }) => {
+    await enter(page);
+    const reference = page.locator('#student-python-reference');
+    await expect(reference).toContainText('oracle.view(None)');
+    await expect(reference).toContainText('return 0');
+    await expect(reference).not.toContainText('oracle.encrypt');
+    await expect(reference).not.toContainText('return m, t');
+    await expect(page.locator('#student-code-help')).toContainText('at_ms');
+  });
+
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicates are ignored', async ({ page }) => {
     await enter(page);
     await select(page, 'relay-size');
@@ -123,6 +163,12 @@ test.describe.serial('shared Python Challenge', () => {
         'one view(None) call',
       ],
       ["def adversary(oracle) -> int:\n    raise ValueError('student boom')\n", 'student boom'],
+      [
+        'def adversary(oracle) -> int:\n    try:\n        oracle.view(1)\n    except Exception:\n        pass\n    return 0\n',
+        'Call view(None)',
+      ],
+      ['def adversary(oracle) -> int:\n    oracle.view()\n    return 0\n', 'Call view(None)'],
+      ['def adversary(oracle) -> int:\n    return oracle.bit\n', "has no method 'bit'"],
     ] as const) {
       await page.locator('#student-code').fill(source);
       await page.locator('#student-run').click();
