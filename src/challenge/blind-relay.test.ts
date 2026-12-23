@@ -215,7 +215,9 @@ describe('Blind Relay Challenge', () => {
     expect(observed('timing', 0, (view) => knownAttack(view))).not.toEqual(observed('timing', 1, (view) => knownAttack(view)));
   });
 
-  it('draws fresh candidates, roster orders and timing orders from crypto randomness on the page', async () => {
+  // 40 games make 80 real HPKE exchanges: about 1.5 s alone, and more than the default 5 s on a busy
+  // machine that runs every test file at once. The longer limit changes no assertion.
+  it('draws fresh candidates, roster orders and timing orders from crypto randomness on the page', { timeout: 60_000 }, async () => {
     const bits = new Set<number>();
     const rosters = new Set<string>();
     const orders = new Set<string>();
