@@ -1,0 +1,8 @@
+[
+  { "id": "hpke-envelope", "title": "HPKE Envelope" },
+  { "id": "patron-shield", "title": "Patron Shield" },
+  { "id": "oblivious-shelf", "title": "Oblivious Shelf" },
+  { "id": "blind-hello", "title": "Blind Hello" },
+  { "id": "sphinx-mix", "title": "Sphinx Mix" },
+  { "id": "privacy-pass", "title": "Privacy Pass" }
+]

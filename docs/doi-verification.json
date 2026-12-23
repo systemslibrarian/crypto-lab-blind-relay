@@ -1,0 +1,151 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row. The one entry without a DOI (Lipp, IACR ePrint 2020/243, catalog CL9655) was matched by title, year and author to OpenAlex W4285825956, its HAL deposit, whose abstract describes a mechanized CryptoVerif analysis of all four HPKE modes. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.17487/rfc9458",
+      "title": "Oblivious HTTP",
+      "authors": [
+        "M. Thomson",
+        "Christopher A. Wood"
+      ],
+      "year": 2024,
+      "openalexId": "W4390810874",
+      "catalogId": "CL35959",
+      "catalogNote": "Title matches Master Catalog row CL35959; first author M. Thomson (catalog: Martin Thomson); OpenAlex year 2024 (catalog: 2024).",
+      "abstractNote": "The note follows the OpenAlex abstract (a protocol for forwarding encrypted HTTP messages so that the origin cannot link requests to the client, with limited trust in the forwarding nodes) and the RFC sections the page itself reproduces and cites.",
+      "citation": "M. Thomson and C. A. Wood, “Oblivious HTTP,” RFC 9458, 2024.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/rfc9458",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.17487/rfc9180",
+      "title": "Hybrid Public Key Encryption",
+      "authors": [
+        "Richard L. Barnes",
+        "Karthikeyan Bhargavan",
+        "Benjamin Lipp",
+        "C. Wood"
+      ],
+      "year": 2022,
+      "openalexId": "W4214485250",
+      "catalogId": "CL18597",
+      "catalogNote": "Title matches Master Catalog row CL18597; first author Richard L. Barnes (catalog: Richard Barnes); OpenAlex year 2022 (catalog: 2022).",
+      "abstractNote": "The note follows the OpenAlex abstract (hybrid public key encryption of arbitrary-sized plaintexts to a recipient public key) and the RFC sections the page itself implements and cites.",
+      "citation": "R. Barnes, K. Bhargavan, B. Lipp and C. Wood, “Hybrid Public Key Encryption,” RFC 9180, 2022.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/rfc9180",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/358549.358563",
+      "title": "Untraceable electronic mail, return addresses, and digital pseudonyms",
+      "authors": [
+        "David Chaum"
+      ],
+      "year": 1981,
+      "venue": "Communications of the ACM",
+      "publisher": "Association for Computing Machinery",
+      "volume": "24",
+      "issue": "2",
+      "pages": "84-90",
+      "openalexId": "W2103647628",
+      "catalogId": "CL18632",
+      "catalogNote": "Title matches Master Catalog row CL18632; first author David Chaum (catalog: David Chaum); OpenAlex year 1981 (catalog: 1981).",
+      "abstractNote": "The note follows the OpenAlex abstract: a technique based on public key cryptography that lets an electronic mail system hide who a participant communicates with as well as the content, over an unsecured network and without a universally trusted authority.",
+      "citation": "David Chaum, “Untraceable Electronic Mail, Return Addresses, and Digital Pseudonyms,” Communications of the ACM 24(2), 1981, pp. 84–90.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/358549.358563",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.2478/popets-2021-0085",
+      "title": "Oblivious DNS over HTTPS (ODoH): A Practical Privacy Enhancement to DNS",
+      "authors": [
+        "Sudheesh Singanamalla",
+        "Suphanat Chunhapanya",
+        "Jonathan Hoyland",
+        "Marek Vavruša",
+        "Tanya Verma",
+        "Peter Wu",
+        "Marwan M. Fayed",
+        "Kurtis Heimerl",
+        "Nick Sullivan",
+        "Christopher Wood"
+      ],
+      "year": 2021,
+      "venue": "Proceedings on Privacy Enhancing Technologies",
+      "publisher": "De Gruyter Open",
+      "volume": "2021",
+      "issue": "4",
+      "pages": "575-592",
+      "openalexId": "W3106973350",
+      "catalogId": "CL12435",
+      "catalogNote": "Title matches Master Catalog row CL12435; first author Sudheesh Singanamalla (catalog: Sudheesh Singanamalla); OpenAlex year 2021 (catalog: 2021).",
+      "abstractNote": "The note follows the OpenAlex abstract (DNS operators could use query contents and client IP addresses to link activities with identities; the paper implements, formally models and measures ODoH).",
+      "citation": "Sudheesh Singanamalla, Suphanat Chunhapanya, Jonathan Hoyland, Marek Vavruša, Tanya Verma, Peter Wu, Marwan Fayed, Kurtis Heimerl, Nick Sullivan and Christopher Wood, “Oblivious DNS over HTTPS (ODoH): A Practical Privacy Enhancement to DNS,” Proceedings on Privacy Enhancing Technologies 2021(4), 2021, pp. 575–592.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.2478/popets-2021-0085",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.14722/ndss.2020.24301",
+      "title": "Encrypted DNS --> Privacy? A Traffic Analysis Perspective",
+      "authors": [
+        "Sandra Siby",
+        "Marc Juarez",
+        "Claudia Díaz",
+        "Narseo Vallina-Rodríguez",
+        "Carmela Troncoso"
+      ],
+      "year": 2020,
+      "venue": "Network and Distributed System Security Symposium",
+      "publisher": "Internet Society",
+      "openalexId": "W3008176860",
+      "catalogId": "CL12345",
+      "catalogNote": "Title matches Master Catalog row CL12345 (the catalog writes the arrow as =⇒); first author Sandra Siby (catalog: Sandra Siby); OpenAlex year 2020 (catalog: 2018, the year of the preprint; the DOI is the NDSS 2020 paper this entry cites, unchanged since 2026-12-12).",
+      "abstractNote": "The note follows the OpenAlex abstract (traffic analysis identifies domains looked up over encrypted DNS with high accuracy; the paper also evaluates padding).",
+      "citation": "Sandra Siby, Marc Juarez, Claudia Diaz, Narseo Vallina-Rodriguez and Carmela Troncoso, “Encrypted DNS --> Privacy? A Traffic Analysis Perspective,” Proceedings 2020 Network and Distributed System Security Symposium, 2020.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2020.24301",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/sp.2005.12",
+      "title": "Low-Cost Traffic Analysis of Tor",
+      "authors": [
+        "Steven J. Murdoch",
+        "George Danezis"
+      ],
+      "year": 2005,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "publisher": "IEEE Computer Society",
+      "pages": "183-195",
+      "openalexId": "W2127295197",
+      "catalogId": "CL25478",
+      "catalogNote": "Title matches Master Catalog row CL25478; first author Steven J. Murdoch (catalog: S.J. Murdoch); OpenAlex year 2005 (catalog: no year; its venue names the same year).",
+      "abstractNote": "The note follows the OpenAlex abstract: Tor’s low latency leaves it open to traffic analysis; adversaries with a partial view can infer which nodes relay a stream and link unrelated streams to the same initiator; the techniques should apply to any low-latency anonymous network.",
+      "citation": "Steven J. Murdoch and George Danezis, “Low-Cost Traffic Analysis of Tor,” 2005 IEEE Symposium on Security and Privacy, 2005, pp. 183–195.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2005.12",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/2508859.2516651",
+      "title": "Users get routed: traffic correlation on tor by realistic adversaries",
+      "authors": [
+        "Aaron Johnson",
+        "Chris Wacek",
+        "Rob Jansen",
+        "Micah Sherr",
+        "Paul F. Syverson"
+      ],
+      "year": 2013,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "337-348",
+      "openalexId": "W2031925412",
+      "catalogId": "CL10255",
+      "catalogNote": "Master Catalog row CL10255 holds the title's first part, “Users get routed”, with the same DOI; first author Aaron Johnson (catalog: Aaron Johnson); OpenAlex year 2013 (catalog: 2013).",
+      "abstractNote": "The note follows the OpenAlex title and abstract: traffic correlation on Tor by realistic adversaries (Tor relays, autonomous systems, Internet exchange points), with typical users far more susceptible to compromise than prior work indicated.",
+      "citation": "Aaron Johnson, Chris Wacek, Rob Jansen, Micah Sherr and Paul Syverson, “Users Get Routed: Traffic Correlation on Tor by Realistic Adversaries,” Proceedings of the 2013 ACM SIGSAC Conference on Computer and Communications Security (CCS 2013), pp. 337–348.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2508859.2516651",
+      "checkedUtc": "2026-12-23"
+    }
+  ]
+}

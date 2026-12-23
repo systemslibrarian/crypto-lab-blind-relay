@@ -10,7 +10,6 @@ import { correlationPanel, wireCorrelation } from './ui/correlation';
 import { attackLeakedKey, attackTamper, attackWrongKey, breakItPanel } from './ui/breakit';
 import { renderSchedules, schedulePanel } from './ui/schedule';
 import { comparisonPanel, honestyPanel, introPanel, realWorldPanel } from './ui/statics';
-import { readingSectionMarkup } from './reading';
 import { mountBlindRelayChallenge } from './student-challenge';
 
 // One gateway key pair per session (as deployed gateways rotate slowly);
@@ -38,10 +37,6 @@ byId('lab-main').innerHTML =
   '<section class="panel challenge-host" id="challenge" aria-label="Challenge"></section>';
 
 mountBlindRelayChallenge(byId('challenge'));
-
-const reading = byId('lecture-reading');
-const readingDocument = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
-reading.replaceChildren(...Array.from(readingDocument.body.childNodes));
 
 const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
 function activateChallengeHash(): void {
