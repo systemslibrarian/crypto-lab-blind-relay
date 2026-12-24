@@ -5,8 +5,9 @@
     python3 run_game.py solutions/join_logs.py --mode timing --trials 200
 
 The modes are the four constructions on the page: equalized, joined, size and
-timing. As on the page, your program receives an oracle with the method view
-and nothing else, and the first error ends the whole run.
+timing. As on the page, your program runs in its own Python process. It receives
+an oracle with the method view and nothing else, it may use 4 seconds for each
+game, and the first error ends the whole run.
 """
 
 import argparse
@@ -14,15 +15,16 @@ import asyncio
 import inspect
 import math
 import sys
-import traceback
 from pathlib import Path
 
 from labkit import helpers
 from labkit.game import MODES, GameError
+from labkit.separate_process import GameStopped, Runner, child_main
 from oracle import create_game
 
 SAFE_INT = 2**53 - 1
 METHODS = ("view",)
+TIME_LIMIT = 4.0  # seconds in one game, as on the page; the kit does not count the time inside the oracle
 ANSWER_MESSAGE = "adversary(oracle) must return the number 0 or 1."
 NOTHING_MESSAGE = (
     "adversary(oracle) finished without returning anything. End it with return 0 or return 1. "
@@ -32,8 +34,12 @@ PENDING_MESSAGE = "Await every oracle.view call before returning your result."
 
 
 def load_program(path):
+    """Load a program into this process. The kit's own tests do this; main() does not."""
+    return load_source(Path(path).read_text(encoding="utf-8"), path)
+
+
+def load_source(source, path):
     """Compile the program once. Every game then runs it again from a fresh start."""
-    source = Path(path).read_text(encoding="utf-8")
     code = compile(source, str(path), "exec")
 
     def instantiate():
@@ -146,9 +152,8 @@ def answer_as_sent(answer):
     raise GameError(ANSWER_MESSAGE)
 
 
-def play(adversary, mode="equalized", game=None):
-    """Play one fresh game and return (won, hidden candidate, guess)."""
-    game = game if game is not None else create_game(mode)
+def answer_of(adversary, game):
+    """Run the program once against this game and return the answer the page would score."""
     oracle, errors, pending = open_oracle(game, awaited=inspect.iscoroutinefunction(adversary))
     try:
         answer = adversary(oracle)
@@ -163,9 +168,24 @@ def play(adversary, mode="equalized", game=None):
         raise errors[0]
     if pending:
         raise GameError(PENDING_MESSAGE)
-    guess = answer_as_sent(answer)
+    return answer_as_sent(answer)
+
+
+def judge(game, guess):
+    """End the game and return (won, hidden candidate, guess)."""
     won = game.finish(guess)
     return won, game.bit, guess
+
+
+def play(adversary, mode="equalized", game=None):
+    """Play one game in this process. For the kit's own tests."""
+    game = game if game is not None else create_game(mode)
+    return judge(game, answer_of(adversary, game))
+
+
+def open_runner(source, path="<your program>", time_limit=TIME_LIMIT):
+    """Start the separate process that runs this program. The games stay here."""
+    return Runner(__file__, source, path, time_limit, lambda game: list(METHODS), as_sent, judge)
 
 
 def wilson(successes, trials):
@@ -184,23 +204,26 @@ def main(argv=None):
     parser.add_argument("--mode", choices=MODES, default="equalized", help="which construction to play (default equalized)")
     parser.add_argument("--trials", type=int, default=100, help="how many fresh games to play (default 100)")
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # a message with an unusual character must not stop the run
+        sys.stdout.reconfigure(errors="backslashreplace")
     if not 1 <= args.trials <= 10_000:
         raise SystemExit("--trials must be between 1 and 10000")
-    instantiate = load_program(args.program)
-    wins = 0
-    for number in range(1, args.trials + 1):
-        try:
-            won, bit, guess = play(instantiate(), args.mode)
-        except Exception as error:
-            if not isinstance(error, GameError):
-                traceback.print_exc()
-            print(f"game {number}: error: {error}")
-            print(f"The run stopped after {number - 1} completed games ({wins} wins).")
-            print("As on the page, an error ends the whole run and gives no success rate. Fix the program and run again.")
-            return 1
-        wins += int(won)
-        if args.trials <= 20:
-            print(f"game {number}: {'win ' if won else 'loss'} (you returned {guess}; the sensitive request came from candidate {bit})")
+    source = Path(args.program).read_text(encoding="utf-8")
+    wins, number = 0, 1
+    try:
+        with open_runner(source, args.program) as runner:
+            for number in range(1, args.trials + 1):
+                won, bit, guess = runner.play(create_game(args.mode))
+                wins += int(won)
+                if args.trials <= 20:
+                    print(f"game {number}: {'win ' if won else 'loss'} (you returned {guess}; the sensitive request came from candidate {bit})")
+    except GameStopped as stop:
+        print(f"game {number}: error: {stop.text}")
+        if stop.line:
+            print(f"This happened in line {stop.line} of your program ({stop.kind}).")
+        print(f"The run stopped after {number - 1} completed games ({wins} wins).")
+        print("As on the page, an error ends the whole run and gives no success rate. Fix the program and run again.")
+        return 1
     low, high = wilson(wins, args.trials)
     rate = wins / args.trials
     print(f"{args.mode}: {wins}/{args.trials} correct guesses; success {rate:.4f}; advantage {2 * rate - 1:+.4f}")
@@ -210,4 +233,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if sys.argv[1:] == ["--child"]:
+        child_main(load_source, answer_of)
+    else:
+        sys.exit(main())

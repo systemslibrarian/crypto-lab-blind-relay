@@ -60,7 +60,8 @@ in `solutions/join_logs.py` explains its steps; read it after you have tried.
   return value, an error or `exit()` stops the whole run with an error, even
   when your program catches the error. It never counts as a win.
 - Each game starts your program again from the beginning.
-- The page also stops a game after 4 seconds. The kit has no time limit.
+- As on the page, your program may use 4 seconds for each game. More than that
+  stops the whole run too.
 - A program that starts with `async def adversary(oracle)` writes
   `view = await oracle.view(None)`.
 
@@ -79,10 +80,9 @@ are in scope, as on the page. This game does not need them.
 - `solutions/join_logs.py`: the worked solution from the page.
 - `fixtures/vectors.json`: fixed games that the page's tests and the kit's
   tests both check.
-- `tests/test_kit.py`: the kit's own tests.
+- `labkit/separate_process.py`: runs your program in its own Python process.
+- `tests/`: the kit's own tests.
 
-Your program receives an oracle with the method `view` and nothing else. The
-kit runs your program in the same Python process as the game, so a program
-that reads the kit's own memory could find the hidden bit; that is not the
-attack, and the page does not allow it. The page keeps the game outside your
-program. The kit writes no files.
+Your program receives an oracle with the method `view` and nothing else. As on
+the page, it runs in its own Python process, and the hidden bit stays in the
+other process. The kit writes no files.

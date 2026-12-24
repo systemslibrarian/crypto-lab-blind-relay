@@ -159,7 +159,7 @@ oracle.
   and the gateway's records alone say nothing about the hidden candidate, the refusals, the result
   texts and the transcript. `npm run test:student-mutations` makes 14 deliberate mistakes in the game
   and checks that the owning test catches each one.
-- **12 Python kit tests** pin the shared browser/native fixtures, the refusals (also when the
+- **19 Python kit tests** pin the shared browser/native fixtures, the refusals (also when the
   program catches them), the oracle that offers `view` and nothing else, answers read as on the
   page, fresh random draws, the exact linked-view outcomes, the chance-level controls and the
   `run_game.py` command.
