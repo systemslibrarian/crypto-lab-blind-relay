@@ -41,7 +41,7 @@ const owners = {
   'game stays open after finish': 'fails closed on malformed, repeated and post-game calls and wrong results',
   'timing order fixed to sensitive first': 'samples which request the sparse clock sends first from its own platform byte',
   'projection ignores the timing order': 'reproduces every shared browser/Python fixture',
-  'relay log keeps the sending order': 'keeps the hidden candidate out of the relay records alone and the gateway records alone',
+  'relay log keeps the sending order': 'keeps the hidden candidate out of the gateway records alone, and out of the relay records alone except by size',
   'result parser accepts booleans': 'fails closed on malformed, repeated and post-game calls and wrong results',
   'result titles swapped': 'explains each result in plain words and records only the view name before scoring',
   'transcript names the hidden candidate': 'explains each result in plain words and records only the view name before scoring',

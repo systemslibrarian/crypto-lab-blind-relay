@@ -131,9 +131,11 @@ npm run test:a11y  # WCAG 2.1 A/AA gate, dark theme, desktop and phone (Playwrig
 ```
 
 CI checks the same inspected HPKE commit out into `./hub/` instead;
-`vite.config.ts` looks in both places. Imported HPKE source uses this lab's
-locked Noble packages in either layout. Vite deduplicates those packages so
-installing dependencies in the sibling checkout does not change the build graph.
+`vite.config.ts` and `tsconfig.json` look in both places. Imported HPKE source
+uses this lab's locked Noble packages in either layout, with no install in the
+HPKE checkout: Vite aliases and deduplicates them for the build, and
+`tsconfig.json` maps the `@noble/*` imports to this lab's `node_modules` for the
+typecheck. Installing dependencies in the sibling checkout does not change either.
 An HPKE source update requires reviewing the new commit and rerunning the
 crypto, build and browser gates before changing the workflow pin.
 
@@ -155,8 +157,9 @@ oracle.
   and two module-resolution controls proving the consumed source shares the consumer's
   locked package, with a negative control that resolves a second instance without deduplication.
   The 13 Challenge tests (`src/challenge/blind-relay.test.ts`) check the shared fixtures, every
-  construction for both hidden candidates, the random timing order, that the relay's records alone
-  and the gateway's records alone say nothing about the hidden candidate, the refusals, the result
+  construction for both hidden candidates, the random timing order, relay-alone indistinguishability
+  for the equalized and sparse-timing constructions, gateway-alone indistinguishability for every
+  construction, the intended relay-only size leak in the unique-size construction, the refusals, the result
   texts and the transcript. `npm run test:student-mutations` makes 14 deliberate mistakes in the game
   and checks that the owning test catches each one.
 - **19 Python kit tests** pin the shared browser/native fixtures, the refusals (also when the

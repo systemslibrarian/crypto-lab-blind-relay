@@ -188,7 +188,7 @@ describe('Blind Relay Challenge', () => {
     }
   });
 
-  it('keeps the hidden candidate out of the relay records alone and the gateway records alone', () => {
+  it('keeps the hidden candidate out of the gateway records alone, and out of the relay records alone except by size', () => {
     const observed = (mode: BlindRelayMode, bit: 0 | 1, part: (view: BlindRelayView) => unknown): string[] => {
       const seen: string[] = [];
       for (const candidateSwap of [false, true]) {
@@ -207,6 +207,8 @@ describe('Blind Relay Challenge', () => {
     for (const mode of ['equalized', 'timing'] as const) {
       expect(observed(mode, 0, relayAlone), mode).toEqual(observed(mode, 1, relayAlone));
     }
+    // Unique sizes: the sensitive request is the longer one, so the relay's records alone tell the candidates apart.
+    expect(observed('size', 0, relayAlone)).not.toEqual(observed('size', 1, relayAlone));
     // The gateway never sees a client address.
     for (const mode of BLIND_RELAY_MODES) {
       expect(observed(mode, 0, gatewayAlone), mode).toEqual(observed(mode, 1, gatewayAlone));

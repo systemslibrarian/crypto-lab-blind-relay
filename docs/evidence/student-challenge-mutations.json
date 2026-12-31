@@ -1,14 +1,14 @@
 {
-  "recordedAt": "2026-12-23T07:20:41.962Z",
+  "recordedAt": "2026-12-31T07:53:41.275Z",
   "baselinePassed": 13,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "sha256": "5841486631c8dcd8127085247782f8325a9d74037c833c26a5865f3c75fd97ee",
-    "entry": "assets/index-Czb-ZXSN.js",
+    "sha256": "7e74f206e50632c78c1c7476c94765fcac89386eeef30e91d4062a2c6efff370",
+    "entry": "assets/index-CltIGBs_.js",
     "files": [
-      "assets/index-Czb-ZXSN.js",
-      "assets/index-DrBY3MkN.css",
-      "assets/runtime-BfUKpQJy.js",
+      "assets/index-CltIGBs_.js",
+      "assets/index-DHxqNoRy.css",
+      "assets/runtime-C0GrCCPt.js",
       "blind-relay-python-kit.zip",
       "index.html",
       "pyodide/pyodide-lock.json",
@@ -23,9 +23,9 @@
     "src/challenge/blind-relay.ts": "545baa66e7d1eaeda3ef14c3e53c29712506a277f654cefa3948514828f906c2"
   },
   "testsSha256": {
-    "src/challenge/blind-relay.test.ts": "74f8f19764b4e4fd1fd9fd3009353bebb790ccb76a63df225302727eebb2c65f"
+    "src/challenge/blind-relay.test.ts": "2f0da9d07792acac722a7204014e18d1a6ab855d249a6315ea10dbdea73740a1"
   },
-  "runnerSha256": "6d4b5079192af77429d8b1d2a00ded4e7b3f134f021b734b2b11f2a553dafe96",
+  "runnerSha256": "bdb5ae2521b0c98a14f54e57846fe63705ec339236fd5dea94e6b9d531044bdd",
   "sharedRunner": {
     "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
@@ -35,7 +35,7 @@
       "name": "inverted scorer",
       "owner": "Blind Relay Challenge lets the known observer win each deliberately linked construction for both candidates and roster orders",
       "failureMessages": [
-        "AssertionError: joined/0/false/false: expected false to be true // Object.is equality\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:81:106\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: joined/0/false/false: expected false to be true // Object.is equality\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:81:106\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "Blind Relay Challenge samples the hidden candidate and roster order from independent platform bytes",
@@ -44,12 +44,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "ecc3a8df3328d7676ce079271a3f021c2434c0ff649b6057a9ab90ca49c21dcd",
-        "entry": "assets/index-DiwBH0FU.js",
+        "sha256": "60afc98b642d9a76f5a0656f2e3eff2bd2460f359f9e828479422db625001741",
+        "entry": "assets/index-D0KfVsVe.js",
         "files": [
-          "assets/index-DiwBH0FU.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-Cn1X4bEq.js",
+          "assets/index-D0KfVsVe.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/runtime-CwJPAo38.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -69,7 +69,7 @@
       "name": "equalized view leaks the joined records",
       "owner": "Blind Relay Challenge reproduces every shared browser/Python fixture",
       "failureMessages": [
-        "AssertionError: equalized-candidate-zero: expected { mode: 'equalized', …(5) } to deeply equal { mode: 'equalized', …(5) }\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:59:36\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/user/c"
+        "AssertionError: equalized-candidate-zero: expected { mode: 'equalized', …(5) } to deeply equal { mode: 'equalized', …(5) }\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:59:36\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCan"
       ],
       "otherFailures": [
         "Blind Relay Challenge makes the equalized projection identical under both hidden candidates",
@@ -79,12 +79,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "a2f03e1ad41d622eac9db2b78e1f394299dc0a490080c87f9152fa893d7a98d3",
-        "entry": "assets/index-DbDzNTcI.js",
+        "sha256": "17b35dc5afd6a1dedbf77f38c9f17eef8bd20c21358ed8d3966bcf7c7b5b80b0",
+        "entry": "assets/index-DDkC2HNQ.js",
         "files": [
-          "assets/index-DbDzNTcI.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-M82cIQRw.js",
+          "assets/index-DDkC2HNQ.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/runtime-C_1pv9gO.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -104,7 +104,7 @@
       "name": "size mode receives padded observations",
       "owner": "Blind Relay Challenge uses unequal real request sizes only for the size construction and pads every control",
       "failureMessages": [
-        "AssertionError: expected [ Array(4) ] to deeply equal [ 256, 256, undefined, 256 ]\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:114:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ Array(4) ] to deeply equal [ 256, 256, undefined, 256 ]\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:114:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "Blind Relay Challenge lets the known observer win each deliberately linked construction for both candidates and roster orders",
@@ -118,12 +118,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "bc87c6e8f2cad1e5b65158b53a9a77495155895f1c586c90587cbf510ace9af9",
-        "entry": "assets/index-BQReTz-T.js",
+        "sha256": "cdf390a2c9cc3c027993b21a591c89605ef31e6ee1989881b9cc52ec9ace52f2",
+        "entry": "assets/index-n4z9089L.js",
         "files": [
-          "assets/index-BQReTz-T.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-CmZalegS.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/index-n4z9089L.js",
+          "assets/runtime-C_PVkzEj.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -143,24 +143,24 @@
       "name": "timing separation applied to the wrong modes",
       "owner": "Blind Relay Challenge reproduces every shared browser/Python fixture",
       "failureMessages": [
-        "AssertionError: equalized-candidate-zero: expected { mode: 'equalized', …(5) } to deeply equal { mode: 'equalized', …(5) }\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:59:36\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/user/c"
+        "AssertionError: equalized-candidate-zero: expected { mode: 'equalized', …(5) } to deeply equal { mode: 'equalized', …(5) }\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:59:36\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCan"
       ],
       "otherFailures": [
         "Blind Relay Challenge makes the equalized projection identical under both hidden candidates",
         "Blind Relay Challenge lets the known observer win each deliberately linked construction for both candidates and roster orders",
         "Blind Relay Challenge samples which request the sparse clock sends first from its own platform byte",
-        "Blind Relay Challenge keeps the hidden candidate out of the relay records alone and the gateway records alone",
+        "Blind Relay Challenge keeps the hidden candidate out of the gateway records alone, and out of the relay records alone except by size",
         "Blind Relay Challenge draws fresh candidates, roster orders and timing orders from crypto randomness on the page"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "376b0e2ae7cfef21e7e33721a561d6c68b9f5f498c54d5113c2019ade298e7f1",
-        "entry": "assets/index-BS7TJ54F.js",
+        "sha256": "8369868c7abec41fe81a488eaa8aa27ecbb2cd6709343708a40e5f77a66361d6",
+        "entry": "assets/index-BpPl3dOC.js",
         "files": [
-          "assets/index-BS7TJ54F.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-CqTGb_qj.js",
+          "assets/index-BpPl3dOC.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/runtime-B6ZJhFql.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -180,7 +180,7 @@
       "name": "hidden candidate fixed to zero",
       "owner": "Blind Relay Challenge samples the hidden candidate and roster order from independent platform bytes",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:124:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:124:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "Blind Relay Challenge draws fresh candidates, roster orders and timing orders from crypto randomness on the page",
@@ -189,12 +189,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "e976c571890d09514372538c5967aa63013101f361ad37b71256258eadf88daa",
-        "entry": "assets/index-CD-UCz_0.js",
+        "sha256": "6944c3b6b81b6e3b93d1a80729ea102be0801c110887b6f7f27e55a6a5d52540",
+        "entry": "assets/index-CrfJCLKx.js",
         "files": [
-          "assets/index-CD-UCz_0.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-BKs17z_h.js",
+          "assets/index-CrfJCLKx.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/runtime-CJ6RPKBi.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -214,7 +214,7 @@
       "name": "candidate roster order fixed",
       "owner": "Blind Relay Challenge samples the hidden candidate and roster order from independent platform bytes",
       "failureMessages": [
-        "AssertionError: expected [ { index: +0, …(1) }, …(1) ] to deeply equal [ { index: +0, …(1) }, …(1) ]\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:120:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ { index: +0, …(1) }, …(1) ] to deeply equal [ { index: +0, …(1) }, …(1) ]\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:120:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "Blind Relay Challenge draws fresh candidates, roster orders and timing orders from crypto randomness on the page"
@@ -222,12 +222,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "0a9515995fa295234637aa90efb37249dbd9a09da185cdeca42d9ba2e3b80482",
-        "entry": "assets/index-_nSofkGV.js",
+        "sha256": "d28b9c2186b3fb42ea18778595b1d9f802f99c9a3e17575943ab1800811156ab",
+        "entry": "assets/index-_IEZsgWw.js",
         "files": [
-          "assets/index-DrBY3MkN.css",
-          "assets/index-_nSofkGV.js",
-          "assets/runtime-CGy3bu61.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/index-_IEZsgWw.js",
+          "assets/runtime-BVE8zJLf.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -247,18 +247,18 @@
       "name": "forgotten sticky failure",
       "owner": "Blind Relay Challenge fails closed on malformed, repeated and post-game calls and wrong results",
       "failureMessages": [
-        "Error: promise resolved \"{ mode: 'equalized', …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-blind-relay/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-blind-relay/node_modules/chai/index.js:1696:22)\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:130:47\n    at process.processTicksAndRejectio"
+        "Error: promise resolved \"{ mode: 'equalized', …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/chai/index.js:1696:22)\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:130:47\n    at process"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "ecf7ce46dcf33fd93313f00c74bae819135f837b0f1f0bea8b33cd805feca882",
-        "entry": "assets/index-BLSHflBN.js",
+        "sha256": "ac00ce0c237f4c061268268b1235978eef77014ad9ea6b79fbdb2ac58b016626",
+        "entry": "assets/index-khGi6Zwg.js",
         "files": [
-          "assets/index-BLSHflBN.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime--C2NGsSu.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/index-khGi6Zwg.js",
+          "assets/runtime-DlxN2KNm.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -278,7 +278,7 @@
       "name": "timing order fixed to sensitive first",
       "owner": "Blind Relay Challenge samples which request the sparse clock sends first from its own platform byte",
       "failureMessages": [
-        "AssertionError: expected [ { …(3) }, …(1) ] to deeply equal [ { …(3) }, …(1) ]\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:173:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ { …(3) }, …(1) ] to deeply equal [ { …(3) }, …(1) ]\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:173:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "Blind Relay Challenge draws fresh candidates, roster orders and timing orders from crypto randomness on the page"
@@ -286,12 +286,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "1a4ba451611ea113d95ed984d48d22ebe572f5d742f283fa774f5a31d1e6dc14",
-        "entry": "assets/index-q4wEsVcr.js",
+        "sha256": "b1d1c150c58aa50f5df73d4a9ff1e40f7451c366b11371c6c5b28c08ede383f1",
+        "entry": "assets/index-DxCl9P5z.js",
         "files": [
-          "assets/index-DrBY3MkN.css",
-          "assets/index-q4wEsVcr.js",
-          "assets/runtime-BzN7vK43.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/index-DxCl9P5z.js",
+          "assets/runtime-BuFxwlVg.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -311,22 +311,22 @@
       "name": "projection ignores the timing order",
       "owner": "Blind Relay Challenge reproduces every shared browser/Python fixture",
       "failureMessages": [
-        "AssertionError: sparse-timing-routine-sent-first-candidate-zero: expected { mode: 'timing', …(5) } to deeply equal { mode: 'timing', …(5) }\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:59:36\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (fi"
+        "AssertionError: sparse-timing-routine-sent-first-candidate-zero: expected { mode: 'timing', …(5) } to deeply equal { mode: 'timing', …(5) }\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:59:36\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n"
       ],
       "otherFailures": [
         "Blind Relay Challenge samples which request the sparse clock sends first from its own platform byte",
-        "Blind Relay Challenge keeps the hidden candidate out of the relay records alone and the gateway records alone",
+        "Blind Relay Challenge keeps the hidden candidate out of the gateway records alone, and out of the relay records alone except by size",
         "Blind Relay Challenge draws fresh candidates, roster orders and timing orders from crypto randomness on the page"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "47e8dfe4601f440bcd74c8cb5b935045a0a4e64f67442c0bc348fd7649032456",
-        "entry": "assets/index-CIcvIdxX.js",
+        "sha256": "6b9b1b08073b15bf01ef486064904f84a5c9e035405147c61805699ff77462cd",
+        "entry": "assets/index-OjPPw-Fj.js",
         "files": [
-          "assets/index-CIcvIdxX.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-DUk5d1qd.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/index-OjPPw-Fj.js",
+          "assets/runtime-CoZeTxLN.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -344,9 +344,9 @@
     },
     {
       "name": "relay log keeps the sending order",
-      "owner": "Blind Relay Challenge keeps the hidden candidate out of the relay records alone and the gateway records alone",
+      "owner": "Blind Relay Challenge keeps the hidden candidate out of the gateway records alone, and out of the relay records alone except by size",
       "failureMessages": [
-        "AssertionError: equalized: expected [ …(128) ] to deeply equal [ …(128) ]\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:208:51\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/c"
+        "AssertionError: equalized: expected [ …(128) ] to deeply equal [ …(128) ]\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:208:51\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/fleet/crypto-lab-blind-"
       ],
       "otherFailures": [
         "Blind Relay Challenge reproduces every shared browser/Python fixture",
@@ -356,12 +356,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "6e4a0776cbecbc7d251c9d436f5388c53760fdeb5308324525842bb1d53666c7",
-        "entry": "assets/index-By5NK1Qv.js",
+        "sha256": "723c1f566602b1fdeadb823461af9dcb7fac84d94eccc25cc73bca47ef3b4081",
+        "entry": "assets/index-Cw0vwO7s.js",
         "files": [
-          "assets/index-By5NK1Qv.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-BOlo69W1.js",
+          "assets/index-Cw0vwO7s.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/runtime-F5eyJWtR.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -381,18 +381,18 @@
       "name": "result parser accepts booleans",
       "owner": "Blind Relay Challenge fails closed on malformed, repeated and post-game calls and wrong results",
       "failureMessages": [
-        "AssertionError: true: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-blind-relay/node_modules/chai/index.js:1737:25)\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:133:61\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at "
+        "AssertionError: true: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/chai/index.js:1737:25)\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:133:61\n    at process.processTicksAndRejections (node:internal/process/ta"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "adbd2ebd5d76dd5838d518092fb8d553805e6fdaed53a5bb5e11bb42584c60c8",
-        "entry": "assets/index-ZcYe2H42.js",
+        "sha256": "718d78f20b214559f13290a5b714829ce6ba7831fc991ed32b94777f0e1fe5bb",
+        "entry": "assets/index-COOVDSCV.js",
         "files": [
-          "assets/index-DrBY3MkN.css",
-          "assets/index-ZcYe2H42.js",
-          "assets/runtime-CPFljAuo.js",
+          "assets/index-COOVDSCV.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/runtime-BJnMl9v5.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -412,18 +412,18 @@
       "name": "result titles swapped",
       "owner": "Blind Relay Challenge explains each result in plain words and records only the view name before scoring",
       "failureMessages": [
-        "AssertionError: expected 'Incorrect candidate' to be 'Correct candidate' // Object.is equality\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:244:23\n    at async file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'Incorrect candidate' to be 'Correct candidate' // Object.is equality\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:246:23\n    at async file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "d4ed78c5342b67b393bf617c61f355399f54990a78be3232ebd6c197e6786bed",
-        "entry": "assets/index-BAhAQIj9.js",
+        "sha256": "b7e3e39d4e75534a64f9ed3ff79bf9b61ceabcf34763204c0c599d103bfe170d",
+        "entry": "assets/index-CFBPi6Wl.js",
         "files": [
-          "assets/index-BAhAQIj9.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-BsPsY4Jm.js",
+          "assets/index-CFBPi6Wl.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/runtime-DeMl-tqJ.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -443,18 +443,18 @@
       "name": "transcript names the hidden candidate",
       "owner": "Blind Relay Challenge explains each result in plain words and records only the view name before scoring",
       "failureMessages": [
-        "AssertionError: expected [ { method: 'view', …(2) } ] to deeply equal [ { method: 'view', …(2) } ]\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:246:25\n    at async file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ { method: 'view', …(2) } ] to deeply equal [ { method: 'view', …(2) } ]\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/blind-relay.test.ts:248:25\n    at async file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "31079bb98abc4f21a580099109c07ea59ba577713de56b682dee024f29850b53",
-        "entry": "assets/index-BVAR8Hrz.js",
+        "sha256": "a5794b80ba7ae932733bd36757105c215f27fdfebc98748eec3adbfa34fba608",
+        "entry": "assets/index-DmMbGmlc.js",
         "files": [
-          "assets/index-BVAR8Hrz.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-D9TDFbLr.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/index-DmMbGmlc.js",
+          "assets/runtime-Cfd2h1M8.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -474,18 +474,18 @@
       "name": "game stays open after finish",
       "owner": "Blind Relay Challenge fails closed on malformed, repeated and post-game calls and wrong results",
       "failureMessages": [
-        "Error: expected [Function] to throw error matching /already closed/ but got 'This game allows one view(None) call.'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-blind-relay/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-blind-relay/node_modules/chai/index.js:1696:22)\n    at /tmp/blind-relay-challenge-mutations-Bhbn6L/src/challenge/blind-relay.test.ts:151:"
+        "Error: expected [Function] to throw error matching /already closed/ but got 'This game allows one view(None) call.'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/fleet/crypto-lab-blind-relay/node_modules/chai/index.js:1696:22)\n    at /tmp/blind-relay-challenge-mutations-MN4r35/src/challenge/"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "bundle": {
-        "sha256": "54729493dcf550dfdb1b123231c4f46b46f1ecfbd805cdc6e530f31e474cd933",
-        "entry": "assets/index-CnsKG2qQ.js",
+        "sha256": "fcc081f3f116a62dae234a8b5353c0f816b8f9469af7d32a08955b162c2bb84e",
+        "entry": "assets/index-NTsXOn5D.js",
         "files": [
-          "assets/index-CnsKG2qQ.js",
-          "assets/index-DrBY3MkN.css",
-          "assets/runtime-CGZ3RGzc.js",
+          "assets/index-DHxqNoRy.css",
+          "assets/index-NTsXOn5D.js",
+          "assets/runtime-BmBTw7lD.js",
           "blind-relay-python-kit.zip",
           "index.html",
           "pyodide/pyodide-lock.json",
@@ -506,12 +506,12 @@
   "restored": true,
   "allKilled": true,
   "restoredBundle": {
-    "sha256": "5841486631c8dcd8127085247782f8325a9d74037c833c26a5865f3c75fd97ee",
-    "entry": "assets/index-Czb-ZXSN.js",
+    "sha256": "7e74f206e50632c78c1c7476c94765fcac89386eeef30e91d4062a2c6efff370",
+    "entry": "assets/index-CltIGBs_.js",
     "files": [
-      "assets/index-Czb-ZXSN.js",
-      "assets/index-DrBY3MkN.css",
-      "assets/runtime-BfUKpQJy.js",
+      "assets/index-CltIGBs_.js",
+      "assets/index-DHxqNoRy.css",
+      "assets/runtime-C0GrCCPt.js",
       "blind-relay-python-kit.zip",
       "index.html",
       "pyodide/pyodide-lock.json",
